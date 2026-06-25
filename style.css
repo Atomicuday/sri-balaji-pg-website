@@ -195,6 +195,300 @@ section { padding: 80px 5%; }
 
 footer { background: #111; color: #777; text-align: center; padding: 50px 5%; font-size: 0.9rem; border-top: 1px solid #222; }
 
+/* GUIDELINES & TIMINGS SECTIONS */
+#food-timings, #guidelines {
+    background: var(--warm);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.timing-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.timing-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.timing-card:hover {
+    border-color: var(--saffron);
+    box-shadow: 0 5px 15px rgba(232, 102, 26, 0.05);
+}
+
+.timing-card.active-meal {
+    border: 2px solid #20ba5a;
+    background: linear-gradient(135deg, #fff 0%, rgba(32,186,90,0.02) 100%);
+    box-shadow: 0 8px 25px rgba(32, 186, 90, 0.08);
+}
+
+.timing-card.active-meal::after {
+    content: "Serving Now";
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    background: #20ba5a;
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+    0% { opacity: 0.8; }
+    50% { opacity: 1; box-shadow: 0 0 8px rgba(32,186,90,0.4); }
+    100% { opacity: 0.8; }
+}
+
+.timing-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(232, 102, 26, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--saffron);
+    font-size: 1.25rem;
+}
+
+.timing-card.active-meal .timing-icon {
+    background: #20ba5a;
+    color: #fff;
+}
+
+.timing-details h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.timing-details .time {
+    font-size: 0.95rem;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+/* Rules Side */
+.rules-side {
+    flex: 1.2;
+}
+
+.rules-grid-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.rules-category {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+.rules-category-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+}
+
+.rules-category-title i {
+    color: var(--saffron);
+}
+
+.rules-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 0;
+}
+
+.rules-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.rules-list li i {
+    color: var(--saffron);
+    font-size: 0.95rem;
+    margin-top: 4px;
+}
+
+.rules-list li strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 2px;
+}
+
+.rules-list li p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+/* BOOKING MODAL */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 18, 8, 0.6);
+    backdrop-filter: blur(8px);
+    z-index: 4000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.booking-modal {
+    background: #fff;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    overflow: hidden;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    border: 1px solid var(--border);
+}
+
+.modal-overlay.active .booking-modal {
+    transform: translateY(0);
+}
+
+.modal-header {
+    background: var(--deep);
+    color: #fff;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.close-modal-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-modal-btn:hover {
+    color: #fff;
+}
+
+.modal-form {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.form-control {
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-control:focus {
+    border-color: var(--saffron);
+}
+
+.modal-info-alert {
+    background: rgba(232, 102, 26, 0.05);
+    border: 1px solid rgba(232, 102, 26, 0.15);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--text);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.modal-info-alert i {
+    color: var(--saffron);
+    font-size: 1rem;
+    margin-top: 2px;
+}
+
+.submit-booking-btn {
+    background: var(--wa-green);
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background-color 0.2s;
+}
+
+.submit-booking-btn:hover {
+    background: #20ba5a;
+}
+
+
 /* DESKTOP STYLES */
 @media (min-width: 992px) {
     .rooms-grid, .reviews-grid { grid-template-columns: repeat(3, 1fr); display: grid; }
@@ -209,6 +503,20 @@ footer { background: #111; color: #777; text-align: center; padding: 50px 5%; fo
     .hero h1 { font-size: 4rem; }
     .hero-btns { flex-direction: row; justify-content: center; }
     .map-nav-btn { display: none; }
+    
+    .timing-cards {
+        flex-direction: row;
+        display: flex;
+        gap: 25px;
+    }
+    .timing-card {
+        flex: 1;
+    }
+    .rules-grid-container {
+        grid-template-columns: repeat(2, 1fr);
+        display: grid;
+        gap: 30px;
+    }
 }
 
 /* MOBILE VIEW - ALL CENTERING & REVIEWS IMAGE 1 FIX */

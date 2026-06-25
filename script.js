@@ -88,4 +88,77 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
     updateGate();
+
+    function updateActiveMeal() {
+        const now = new Date();
+        const hr = now.getHours() + (now.getMinutes() / 60);
+        
+        const b = document.getElementById('breakfast-card');
+        const l = document.getElementById('lunch-card');
+        const d = document.getElementById('dinner-card');
+        if (b) b.classList.remove('active-meal');
+        if (l) l.classList.remove('active-meal');
+        if (d) d.classList.remove('active-meal');
+
+        if (hr >= 7.5 && hr <= 9.5) {
+            if (b) b.classList.add('active-meal');
+        } else if (hr >= 13.0 && hr <= 14.5) {
+            if (l) l.classList.add('active-meal');
+        } else if (hr >= 19.5 && hr <= 22.0) {
+            if (d) d.classList.add('active-meal');
+        }
+    }
+    updateActiveMeal();
+    // Refresh every minute
+    setInterval(updateActiveMeal, 60000);
+
+    // 3. Booking Modal Handlers
+    window.openBookingModal = (roomType, price) => {
+        const modal = document.getElementById('bookingModal');
+        const select = document.getElementById('bookingSharing');
+        if (modal) {
+            modal.classList.add('active');
+            if (select) {
+                for (let i = 0; i < select.options.length; i++) {
+                    if (select.options[i].value.toLowerCase().includes(roomType.toLowerCase())) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tomorrowStr = tomorrow.toISOString().split('T')[0];
+            const dateInput = document.getElementById('bookingDate');
+            if (dateInput) dateInput.value = tomorrowStr;
+        }
+    };
+
+    window.closeBookingModal = () => {
+        const modal = document.getElementById('bookingModal');
+        if (modal) modal.classList.remove('active');
+    };
+
+    window.closeBookingModalOnOutsideClick = (event) => {
+        const modal = document.getElementById('bookingModal');
+        if (event.target === modal) {
+            closeBookingModal();
+        }
+    };
+
+    window.submitBookingInquiry = (event) => {
+        event.preventDefault();
+        const name = document.getElementById('bookingName').value;
+        const sharing = document.getElementById('bookingSharing').value;
+        const date = document.getElementById('bookingDate').value;
+        
+        const dateObj = new Date(date);
+        const formattedDate = dateObj.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+        const message = `Hello Sri Balaji PG! I would like to book a room.\n\n Name: ${name}\n Room Type: ${sharing}\n Expected Move-in Date: ${formattedDate}\n\nCould you please let me know about vacancies?`;
+        
+        const encodedMsg = encodeURIComponent(message);
+        window.open(`https://wa.me/919632384527?text=${encodedMsg}`, '_blank');
+        closeBookingModal();
+    };
 });

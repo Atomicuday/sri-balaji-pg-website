@@ -63,8 +63,8 @@
     <li><i class="fa-solid fa-circle-check"></i> 3 meals a day included</li>
     <li><i class="fa-solid fa-circle-check"></i> 24hr Hot & Cold water</li>
 </ul>
-                <a href="https://wa.me/919632384527?text=Hi,%20I%20am%20interested%20in%20the%20Double%20Sharing%20room%20for%20₹8,000.%20Please%20provide%20information%20about%20vacancies." target="_blank" class="room-wa-btn">
-                    <i class="fa-brands fa-whatsapp"></i> Book Double Room
+                <a href="javascript:void(0)" onclick="openBookingModal('Double Sharing', 8000)" class="room-wa-btn">
+                    <i class="fa-solid fa-calendar-days"></i> Book Double Room
                 </a>
             </div>
 
@@ -79,8 +79,8 @@
     <li><i class="fa-solid fa-circle-check"></i> 3 meals a day included</li>
     <li><i class="fa-solid fa-circle-check"></i> 24hr Hot & Cold water</li>
 </ul>
-                <a href="https://wa.me/919632384527?text=Hi,%20I%20am%20interested%20in%20the%20Triple%20Sharing%20room%20for%20₹7,000.%20Please%20provide%20information%20about%20vacancies." target="_blank" class="room-wa-btn">
-                    <i class="fa-brands fa-whatsapp"></i> Book Triple Room
+                <a href="javascript:void(0)" onclick="openBookingModal('Triple Sharing', 7000)" class="room-wa-btn">
+                    <i class="fa-solid fa-calendar-days"></i> Book Triple Room
                 </a>
             </div>
 
@@ -94,8 +94,8 @@
     <li><i class="fa-solid fa-circle-check"></i> 3 meals a day included</li>
     <li><i class="fa-solid fa-circle-check"></i> Shared bathroom</li>
 </ul>
-                <a href="https://wa.me/919632384527?text=Hi,%20I%20am%20interested%20in%20the%20Four%20Sharing%20room%20for%20₹6,500.%20Please%20provide%20information%20about%20vacancies." target="_blank" class="room-wa-btn">
-                    <i class="fa-brands fa-whatsapp"></i> Book Four Sharing
+                <a href="javascript:void(0)" onclick="openBookingModal('Four Sharing', 6500)" class="room-wa-btn">
+                    <i class="fa-solid fa-calendar-days"></i> Book Four Sharing
                 </a>
             </div>
         </div>
@@ -128,6 +128,35 @@
                 <div class="gate-card-icon"><i class="fa-solid fa-fingerprint"></i></div>
                 <div class="gate-card-label">Night Shift</div>
                 <div class="gate-card-value">Biometric Access</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOD TIMINGS SECTION -->
+    <section id="food-timings">
+        <div class="section-tag">Schedules</div>
+        <div class="section-title">Food Timings</div>
+        <div class="timing-cards">
+            <div class="timing-card" id="breakfast-card">
+                <div class="timing-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                <div class="timing-details">
+                    <h3>Breakfast</h3>
+                    <p class="time">7:30 AM - 9:30 AM</p>
+                </div>
+            </div>
+            <div class="timing-card" id="lunch-card">
+                <div class="timing-icon"><i class="fa-solid fa-bowl-food"></i></div>
+                <div class="timing-details">
+                    <h3>Lunch</h3>
+                    <p class="time">1:00 PM - 2:30 PM</p>
+                </div>
+            </div>
+            <div class="timing-card" id="dinner-card">
+                <div class="timing-icon"><i class="fa-solid fa-utensils"></i></div>
+                <div class="timing-details">
+                    <h3>Dinner</h3>
+                    <p class="time">7:30 PM - 10:00 PM</p>
+                </div>
             </div>
         </div>
     </section>
@@ -212,6 +241,93 @@
         </div>
     </section>
 
+    <!-- PG GUIDELINES SECTION -->
+    <section id="guidelines">
+        <div class="section-tag">House Rules</div>
+        <div class="section-title">PG Guidelines</div>
+        
+        <div class="rules-grid-container">
+            <div class="rules-category">
+                <div class="rules-category-title">
+                    <i class="fa-solid fa-wallet"></i> Payments & Policies
+                </div>
+                <ul class="rules-list">
+                    <li>
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <div>
+                            <strong>Rent Due Date</strong>
+                            <p>Rent must be paid on or before the 5th of every month.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-info"></i>
+                        <div>
+                            <strong>Booking Advance</strong>
+                            <p>A booking advance of ₹1,500 is required to confirm your reservation. This advance payment is strictly non-refundable.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                        <div>
+                            <strong>Refund Policy</strong>
+                            <p>Once paid, the Rent and Advance are strictly non-refundable and non-transferable.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-key"></i>
+                        <div>
+                            <strong>Lost Key Policy</strong>
+                            <p>If you lose your key, a fee of ₹300 will be charged for a duplicate key.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-hammer"></i>
+                        <div>
+                            <strong>Property Damage</strong>
+                            <p>If you damage any property belonging to the PG, you will be liable to pay for the repair or replacement.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="rules-category">
+                <div class="rules-category-title">
+                    <i class="fa-solid fa-house-user"></i> Guest Conduct & Safety
+                </div>
+                <ul class="rules-list">
+                    <li>
+                        <i class="fa-solid fa-user-slash"></i>
+                        <div>
+                            <strong>Visitor Policy</strong>
+                            <p>Outside visitors are not allowed inside rooms without prior permission.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-user-plus"></i>
+                        <div>
+                            <strong>Guest Accommodation</strong>
+                            <p>Guest stays (with or without food) are available at ₹350 per day.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-plug"></i>
+                        <div>
+                            <strong>Electrical Safety</strong>
+                            <p>Please make sure that all electrical appliances are switched off before you leave the room.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <div>
+                            <strong>Personal Belongings</strong>
+                            <p>The management is strictly not responsible for any loss of your personal belongings (such as gold, credit/debit cards, mobiles, laptops, cash, etc.). Please secure your valuables safely.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
     <section id="contact">
         <div class="section-tag">Contact</div>
         <div class="section-title">Get In Touch</div>
@@ -233,6 +349,45 @@
         <p><strong>Sri Balaji PG for Gents</strong></p>
         <p>© 2026 All Rights Reserved.</p>
     </footer>
+
+    <!-- INTERACTIVE BOOKING MODAL -->
+    <div id="bookingModal" class="modal-overlay" onclick="closeBookingModalOnOutsideClick(event)">
+        <div class="booking-modal">
+            <div class="modal-header">
+                <h2>Booking Inquiry</h2>
+                <button class="close-modal-btn" onclick="closeBookingModal()">&times;</button>
+            </div>
+            <form class="modal-form" onsubmit="submitBookingInquiry(event)">
+                <div class="form-group">
+                    <label for="bookingName">Your Name *</label>
+                    <input type="text" id="bookingName" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bookingSharing">Selected Accommodation *</label>
+                    <select id="bookingSharing" class="form-control" required>
+                        <option value="Double Sharing">Double Sharing - ₹8,000/mo</option>
+                        <option value="Triple Sharing" selected>Triple Sharing - ₹7,000/mo</option>
+                        <option value="Four Sharing">Four Sharing - ₹6,500/mo</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookingDate">Expected Move-in Date *</label>
+                    <input type="date" id="bookingDate" class="form-control" required>
+                </div>
+
+                <div class="modal-info-alert">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <p>Rent must be paid on or before the 5th of every month. Booking advance of ₹1,500 is required to confirm reservation.</p>
+                </div>
+
+                <button type="submit" class="submit-booking-btn">
+                    <i class="fa-brands fa-whatsapp"></i> Send Booking WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
